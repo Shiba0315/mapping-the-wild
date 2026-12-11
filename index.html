@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Kotaro Shiba">
-<meta name="description" content="An ANCOVA case study of trail appeal across 58 park labels.">
+<meta name="description" content="An ANCOVA analysis of trail ratings across 58 park labels.">
 
 <title>Mapping the Wild</title>
 <style>
@@ -68,42 +68,42 @@ figure { margin:1.4rem 0; }
 
 <header id="title-block-header">
 <h1 class="title">Mapping the Wild</h1>
-<p class="subtitle">What makes a national park trail worth remembering?</p>
+<p class="subtitle">What makes a national park trail get a higher rating?</p>
 <p class="author">Kotaro Shiba</p>
 
 </header>
 
 <nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
-    <h2 id="toc-title">On this trail</h2>
+    <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#the-trail-to-a-five-star-experience" id="toc-the-trail-to-a-five-star-experience">1. The trail to a five-star experience</a></li>
-  <li><a href="#building-a-fair-comparison" id="toc-building-a-fair-comparison">2. Building a fair comparison</a>
+  <li><a href="#the-trail-to-a-five-star-experience" id="toc-the-trail-to-a-five-star-experience">1. Introduction</a></li>
+  <li><a href="#building-a-fair-comparison" id="toc-building-a-fair-comparison">2. Data and model</a>
   <ul>
-  <li><a href="#from-trail-records-to-analysis-data" id="toc-from-trail-records-to-analysis-data">From trail records to analysis data</a></li>
-  <li><a href="#what-goes-into-the-model" id="toc-what-goes-into-the-model">What goes into the model?</a></li>
+  <li><a href="#from-trail-records-to-analysis-data" id="toc-from-trail-records-to-analysis-data">Data preparation</a></li>
+  <li><a href="#what-goes-into-the-model" id="toc-what-goes-into-the-model">Explanatory variables</a></li>
   </ul></li>
-  <li><a href="#what-hikers-reward" id="toc-what-hikers-reward">3. What hikers reward</a>
+  <li><a href="#what-hikers-reward" id="toc-what-hikers-reward">3. Trail characteristics and ratings</a>
   <ul>
-  <li><a href="#does-a-view-matter-differently-by-route" id="toc-does-a-view-matter-differently-by-route">Does a view matter differently by route?</a></li>
-  <li><a href="#comparing-trails-on-the-same-footing" id="toc-comparing-trails-on-the-same-footing">Comparing trails on the same footing</a></li>
+  <li><a href="#does-a-view-matter-differently-by-route" id="toc-does-a-view-matter-differently-by-route">Interaction between scenic views and route type</a></li>
+  <li><a href="#comparing-trails-on-the-same-footing" id="toc-comparing-trails-on-the-same-footing">Estimated marginal means</a></li>
   <li><a href="#loops-versus-out-and-back-routes" id="toc-loops-versus-out-and-back-routes">Loops versus out-and-back routes</a></li>
-  <li><a href="#which-landmark-is-worth-the-most" id="toc-which-landmark-is-worth-the-most">Which landmark is worth the most?</a></li>
+  <li><a href="#which-landmark-is-worth-the-most" id="toc-which-landmark-is-worth-the-most">Comparison of natural features</a></li>
   </ul></li>
-  <li><a href="#a-level-playing-field-for-parks" id="toc-a-level-playing-field-for-parks">4. A level playing field for parks</a></li>
-  <li><a href="#auditing-the-model" id="toc-auditing-the-model">5. Auditing the model</a>
+  <li><a href="#a-level-playing-field-for-parks" id="toc-a-level-playing-field-for-parks">4. Comparing national parks</a></li>
+  <li><a href="#auditing-the-model" id="toc-auditing-the-model">5. Model assumptions and conclusion</a>
   <ul>
-  <li><a href="#my-takeaway" id="toc-my-takeaway">My takeaway</a></li>
+  <li><a href="#my-takeaway" id="toc-my-takeaway">Conclusion</a></li>
   </ul></li>
   </ul>
 </nav>
-<h2 id="the-trail-to-a-five-star-experience">1. The trail to a five-star experience</h2>
-<p>A long climb can feel exhausting until the trail opens up to an incredible view. A waterfall or a chance to see wildlife can make the same hike feel very different. I wanted to find out whether these experiences actually show up in hikers’ ratings.</p>
-<p>I analyzed 3,195 rated trails using multiple linear regression. Among the natural features, a view on an out-and-back trail had the largest estimated association with ratings: about <strong>0.17 extra stars</strong>. Waterfalls were also associated with higher ratings, while wildlife had a smaller estimated association. Loop trails earned about 0.08 more stars than out-and-back trails after averaging over views and other trail characteristics.</p>
-<p>Although the estimated value of views differed across routes, the interaction was not significant at the 5% level. When I compared parks on the same modeled trail profile, <strong>Fort Pickens National Park</strong> came out on top, but its estimate was based on only two trails. This is a useful reminder that the highest ranking is not necessarily the most reliable one.</p>
-<h2 id="building-a-fair-comparison">2. Building a fair comparison</h2>
-<h3 id="from-trail-records-to-analysis-data">From trail records to analysis data</h3>
-<p>The course dataset contains trail names, park labels, distances, climbing elevation, difficulty, route layout, recorded features, ratings, and review counts. Each record represents a trail, not an individual hiker.</p>
+<h2 id="the-trail-to-a-five-star-experience">1. Introduction</h2>
+<p>I enjoy hiking, and I think natural features such as waterfalls and scenic views can make a hike more enjoyable. For this project, I wanted to see if these features are related to higher trail ratings.</p>
+<p>I used multiple linear regression to analyze 3,195 rated trails. The largest estimated difference among the natural features was for scenic views on out-and-back trails, at about <strong>0.17 stars</strong>. Waterfalls were also related to higher ratings, but the difference for wildlife was smaller. After accounting for other trail characteristics and averaging across view categories, loop trails had ratings about 0.08 stars higher than out-and-back trails.</p>
+<p>The estimated difference associated with views varied by route type, but the interaction was not statistically significant at the 5% level. In my adjusted park comparison, <strong>Fort Pickens National Park</strong> had the highest estimated rating. However, it had only two rated trails, so I need to be careful when interpreting this ranking.</p>
+<h2 id="building-a-fair-comparison">2. Data and model</h2>
+<h3 id="from-trail-records-to-analysis-data">Data preparation</h3>
+<p>The dataset includes information about trail names, parks, distance, elevation gain, difficulty, route type, natural features, ratings, and the number of reviews. Each row represents one trail instead of one hiker.</p>
 <div class="cell">
 <pre class="r cell-code"><code>library(tidyverse)</code></pre>
 <div class="cell-output cell-output-stderr">
@@ -219,18 +219,18 @@ tibble(n_trails = nrow(trails),
 </table>
 </div>
 </div>
-<p>There were 116 records with zero reviews and a zero rating. Since a zero is not a genuine rating on the one-to-five-star scale, I excluded these observations. I also removed two zero-distance overlooks because my focus is hiking routes. There were no missing values or exact duplicate rows. I kept the park names as recorded in the source dataset; the park labels are not an independently validated list of official US national parks.</p>
-<p>I converted distance to miles and elevation gain to feet to make the results easier for American readers. I treated the difficulty score as categorical because the observed categories (1, 3, 5, and 7) do not necessarily represent equally spaced changes in difficulty.</p>
-<h3 id="what-goes-into-the-model">What goes into the model?</h3>
+<p>First, I removed 116 trails that had zero reviews and a rating of zero because they do not have an actual rating. I also removed two overlooks with zero distance because I wanted to focus on hiking trails. There were no missing values or duplicate rows. I used the park names from the original dataset without checking whether each park is officially classified as a US national park.</p>
+<p>I converted distance from meters to miles and elevation gain from meters to feet. I also treated difficulty as a categorical variable because the difference between the levels (1, 3, 5, and 7) may not be equal.</p>
+<h3 id="what-goes-into-the-model">Explanatory variables</h3>
 <ul>
-<li><strong>Park:</strong> accounts for park-level differences in location, landscape, and visitor experience.</li>
-<li><strong>Distance and elevation gain:</strong> measure how far hikers travel and how much they climb.</li>
-<li><strong>Difficulty:</strong> captures differences in trail challenge beyond distance and elevation.</li>
-<li><strong>Route type:</strong> distinguishes loops, out-and-back trips, and point-to-point routes.</li>
-<li><strong>Waterfalls, wildlife, and views:</strong> represent natural attractions that can make hikes more rewarding.</li>
-<li><strong>Route type × views:</strong> allows the association between views and ratings to differ by route layout.</li>
+<li><strong>Park:</strong> accounts for differences between parks.</li>
+<li><strong>Distance and elevation gain:</strong> represent trail length and how much hikers climb.</li>
+<li><strong>Difficulty:</strong> represents how challenging a trail is beyond its distance and elevation gain.</li>
+<li><strong>Route type:</strong> includes loop, out-and-back, and point-to-point trails.</li>
+<li><strong>Waterfalls, wildlife, and views:</strong> represent natural features that hikers may enjoy.</li>
+<li><strong>Route type × views:</strong> allows me to check whether the relationship between views and ratings differs by route type.</li>
 </ul>
-<p>I did not include trail or city names because they are identifying labels, and park already provides geographic context. Review count is used to identify unrated trails; I do not control for it because popularity and ratings may influence the number of reviews. Each rated trail contributes equally to the model, even when review counts differ.</p>
+<p>I did not use the trail name or city name because they are mainly labels, and park name already gives information about location. I used review count to remove unrated trails, but I did not include it in the model because ratings and popularity may affect how many reviews a trail receives. I gave each rated trail the same weight, regardless of its number of reviews.</p>
 <div class="cell">
 <pre class="r cell-code"><code>model &lt;- lm(
   average_rating ~ park_name + length_miles +
@@ -266,10 +266,10 @@ tibble(
 </table>
 </div>
 </div>
-<p>The model explains about 16.6% of the variation in average trail ratings. Ratings depend on many factors that are not captured here, such as weather, maintenance, crowds, expectations, and individual preferences. The coefficients and adjusted means therefore describe associations, not causal effects.</p>
-<h2 id="what-hikers-reward">3. What hikers reward</h2>
-<h3 id="does-a-view-matter-differently-by-route">Does a view matter differently by route?</h3>
-<p>I use a Type II analysis of variance to test the interaction. At a significance level of 0.05, the null hypothesis is that the association between views and ratings is the same for all three route types.</p>
+<p>The R-squared value shows that the model explains about 16.6% of the variation in average trail ratings. This is relatively low. I think other factors such as weather, trail condition, crowds, and personal preferences may also be important. The results show relationships between the variables, not cause and effect.</p>
+<h2 id="what-hikers-reward">3. Trail characteristics and ratings</h2>
+<h3 id="does-a-view-matter-differently-by-route">Interaction between scenic views and route type</h3>
+<p>I used a Type II ANOVA to test the interaction at a significance level of 0.05. The null hypothesis is that the relationship between scenic views and ratings is the same for all three route types.</p>
 <div class="cell">
 <pre class="r cell-code"><code>alpha &lt;- 0.05
 anova_results &lt;- car::Anova(model, type = 2)
@@ -360,9 +360,9 @@ knitr::kable(as.data.frame(anova_results), digits = 5)</code></pre>
 </table>
 </div>
 </div>
-<p>The interaction test gives F(2, 3125) = 2.46 and p = 0.0856. Since p is greater than 0.05, I fail to reject the null hypothesis. The data do not provide sufficient evidence of different view effects across route types at this significance level. I keep the interaction in the model to address the route-specific question, and interpret the estimates as exploratory rather than proof of different effects.</p>
-<h3 id="comparing-trails-on-the-same-footing">Comparing trails on the same footing</h3>
-<p>Estimated marginal means (EMMs) estimate the mean response for each group on a common reference grid. Here distance and elevation are set to their sample means, and the levels of other categorical variables are averaged with equal weights. This avoids comparing a typical easy trail in one park to a difficult trail in another simply because their observed profiles differ.</p>
+<p>The test result is F(2, 3125) = 2.46 with a p-value of 0.0856. Since the p-value is greater than 0.05, I fail to reject the null hypothesis. There is not enough evidence to conclude that the relationship between scenic views and ratings differs by route type. I kept the interaction in the model because I wanted to compare the estimated differences for each route type. These comparisons should be interpreted with caution.</p>
+<h3 id="comparing-trails-on-the-same-footing">Estimated marginal means</h3>
+<p>I used estimated marginal means (EMMs) to compare groups under the same model conditions. Distance and elevation gain were set to their sample means, and the levels of other categorical variables were given equal weights. This helps make the comparisons fairer because trail characteristics can differ between groups.</p>
 <div class="cell">
 <pre class="r cell-code"><code>if (use_emmeans) {
   layout_emm &lt;- emmeans(model, ~ route_type, weights = &quot;equal&quot;)
@@ -588,9 +588,9 @@ Figure 1: Adjusted average ratings by route type and presence of scenic views. 
 </table>
 </div>
 </div>
-<p>The adjusted mean for loops is about 4.32 stars, compared with 4.24 for out-and-back routes. The estimated difference is 0.080 stars (Tukey-adjusted p = 0.0231). At alpha = 0.05, I reject equality for this comparison, using Tukey adjustment across the three route comparisons. Loop trails appear to have a small structural advantage on average. Point-to-point routes have the highest estimated mean (4.51), but the estimated difference is not evidence that a particular route will always be better.</p>
-<p>Because the model includes an interaction, these marginal route means average over presence and absence of views. They do not imply that the loop advantage is identical with and without views.</p>
-<h3 id="which-landmark-is-worth-the-most">Which landmark is worth the most?</h3>
+<p>The adjusted average rating is about 4.32 for loop trails and 4.24 for out-and-back trails. The estimated difference is 0.080 stars, with a Tukey-adjusted p-value of 0.0231. Since this is less than 0.05, I reject the null hypothesis of equal adjusted means for these two route types after accounting for the three comparisons. Loop trails have a slightly higher estimated average rating. Point-to-point trails have the highest adjusted mean (4.51), but this does not mean every point-to-point trail is better than other trails.</p>
+<p>Because I included the interaction in the model, these adjusted means average across trails with and without views. The difference between route types may not be the same in both cases.</p>
+<h3 id="which-landmark-is-worth-the-most">Comparison of natural features</h3>
 <div class="cell">
 <pre class="r cell-code"><code>effects |&gt; knitr::kable(digits = 3,
   col.names = c(&quot;Feature&quot;, &quot;Change (stars)&quot;, &quot;95% lower&quot;, &quot;95% upper&quot;))</code></pre>
@@ -662,10 +662,10 @@ Figure 2: Expected changes in rating when each natural feature is present rathe
 </div>
 </div>
 </div>
-<p>Holding other modeled characteristics fixed, a waterfall is associated with an increase of about <strong>0.098 stars</strong> and wildlife with an increase of <strong>0.038 stars</strong>. The wildlife effect is small and borderline significant in the Type II test (p = 0.0498).</p>
-<p>The estimated change for scenic views is +0.091 stars on loops, +0.169 on out-and-back routes, and -0.093 on point-to-point trails. Of these five estimates, an out-and-back trail with a view offers the largest estimated gain. Waterfalls show a more consistent positive association since they do not interact with route type in this model. The negative point-to-point estimate has a wide confidence interval, and the overall interaction is not statistically significant. I therefore would not conclude that views actually reduce satisfaction on point-to-point hikes.</p>
-<h2 id="a-level-playing-field-for-parks">4. A level playing field for parks</h2>
-<p>Comparing raw means alone can favor parks with different terrain or trail profiles. The estimated marginal means for park labels instead compare them at the same distance and elevation, averaging over the same categorical trail traits.</p>
+<p>After controlling for other variables in the model, trails with waterfalls have an estimated rating about <strong>0.098 stars</strong> higher. The estimated difference for wildlife is <strong>0.038 stars</strong>. The wildlife difference is small, and its Type II p-value (0.0498) is very close to 0.05.</p>
+<p>The estimated differences for scenic views are +0.091 stars for loop trails, +0.169 for out-and-back trails, and -0.093 for point-to-point trails. Scenic views on out-and-back trails have the largest estimated difference among the five comparisons. The waterfall estimate is the same across route types because there is no waterfall-by-route interaction in the model. The confidence interval for the point-to-point estimate is wide, and the overall interaction is not significant. Therefore, I cannot conclude that scenic views make point-to-point trails less enjoyable.</p>
+<h2 id="a-level-playing-field-for-parks">4. Comparing national parks</h2>
+<p>Comparing the original average ratings may not be fair because each park has different types of trails. I used estimated marginal means to compare parks at the same distance and elevation gain, averaging over the same levels of the categorical variables.</p>
 <div class="cell">
 <pre class="r cell-code"><code>leaderboard &lt;- parks |&gt;
   left_join(trails |&gt; count(park_name, name = &quot;n_trails&quot;),
@@ -698,8 +698,8 @@ Figure 3: The 12 highest-ranked park labels. The full ranking follows below; in
 </div>
 </div>
 </div>
-<p>Fort Pickens National Park is first by estimated rating (approximately 4.81), followed closely by Wolf Trap and Kenai Fjords. Fort Pickens has only two rated trails and Wolf Trap only one. Their confidence intervals are wide and overlap other parks considerably, so the ranking is descriptive, not proof that either park is truly superior. Channel Islands and Canyonlands also score highly and have more observations. The 95% intervals shown are individual intervals, not multiplicity-adjusted park comparisons.</p>
-<p>Some intervals extend above five stars because an ordinary linear model does not enforce the response bounds. The common reference grid also includes hypothetical trail combinations, some of which may be rare or absent in a particular park.</p>
+<p>Fort Pickens National Park has the highest adjusted rating (about 4.81), followed by Wolf Trap and Kenai Fjords. However, Fort Pickens has only two rated trails, and Wolf Trap has only one. Their confidence intervals are wide and overlap those of other parks, so I cannot say these parks are definitely better. Channel Islands and Canyonlands also have high adjusted ratings and more trails in the dataset. The graph shows individual 95% confidence intervals, without adjustment for multiple park comparisons.</p>
+<p>Some confidence intervals go above five stars because the linear model does not restrict the predicted ratings to the original scale. Also, some combinations of trail characteristics used for the adjusted means may be uncommon or may not exist in certain parks.</p>
 <div class="cell">
 <pre class="r cell-code"><code>leaderboard |&gt;
   select(rank, park_name, n_trails, emmean, lower.CL, upper.CL) |&gt;
@@ -1195,7 +1195,7 @@ Figure 3: The 12 highest-ranked park labels. The full ranking follows below; in
 </table>
 </div>
 </div>
-<h2 id="auditing-the-model">5. Auditing the model</h2>
+<h2 id="auditing-the-model">5. Model assumptions and conclusion</h2>
 <div class="cell">
 <pre class="r cell-code"><code>par(mfrow = c(2, 2), mar = c(4, 4, 3, 1))
 plot(model, which = c(1, 2, 3, 5), pch = 20,
@@ -1219,16 +1219,16 @@ Figure 4: Standard regression diagnostic plots. Observations with leverage one 
 </div>
 </div>
 <ul>
-<li><strong>Linearity:</strong> The residual-versus-fitted plot has a generally near-horizontal smooth line, with some curvature toward the high end. The diagonal bands reflect the discrete rating values. The linear mean structure is a reasonable starting point, but the pattern suggests that it does not perfectly describe every relationship.</li>
-<li><strong>Equal variance:</strong> The scale-location trend changes across the fitted range, and the negative residual spread is much larger for some fitted values. Equal variance is questionable.</li>
-<li><strong>Normality:</strong> The Q-Q plot shows substantial departures from the line, especially the long lower tail. The bounded and rounded response is not well described by normal errors.</li>
-<li><strong>Independence:</strong> Each record represents a trail, but trails in the same park may share conditions or segments, and the same people may review multiple trails. Park fixed effects control for mean differences, not all residual dependence. The dataset does not identify individual reviewers, so independence cannot be verified.</li>
-<li><strong>Influence:</strong> Three singleton park levels have leverage one. Their standardized residuals are undefined and the diagnostic plots omit them. The small samples also make those park means uncertain.</li>
+<li><strong>Linearity:</strong> The smooth line in the residuals vs. fitted plot is mostly horizontal, but it curves a little at higher fitted values. The diagonal patterns come from the discrete ratings. Linearity seems reasonable as a starting point, but the model may not capture all relationships well.</li>
+<li><strong>Equal variance:</strong> The spread of residuals is not constant across the fitted values, so the equal variance assumption may not be satisfied.</li>
+<li><strong>Normality:</strong> In the Q-Q plot, many points are far from the line, especially in the lower tail. The normality assumption does not seem to be satisfied, which may be partly because ratings are bounded and rounded.</li>
+<li><strong>Independence:</strong> Each observation is one trail, but trails in the same park may share similar conditions or even parts of the route. The same hikers may also review several trails. Including park in the model accounts for differences in mean ratings, but not all dependence. I cannot check independence because the dataset does not identify individual reviewers.</li>
+<li><strong>Influence:</strong> Three parks have only one rated trail and leverage equal to one. Their standardized residuals cannot be calculated, so they are not shown in the diagnostic plots that require them. The adjusted means for these parks are also uncertain.</li>
 </ul>
-<p>These violations mean that standard model-based confidence intervals and p-values should be interpreted cautiously. Different review counts also imply different precision in the trail averages, which is not captured by an unweighted model. Future work could explore a bounded response model, nonlinear terrain effects, or cluster-aware inference across parks, and test sensitivity to sparse parks and review counts.</p>
-<h3 id="my-takeaway">My takeaway</h3>
-<p>If I were choosing a hike using this dataset, I would look for a waterfall or a scenic payoff before worrying about the exact route layout. The model estimates suggest these features matter, but they explain only part of the experience. The adjusted park ranking is a starting point for exploration, not a guarantee of the best hike.</p>
-<p><em>Data source: all_trails.json, supplied for BYU STAT 230. Analysis performed with R, tidyverse, car and a reference-grid approach to estimated marginal means.</em></p>
+<p>Since some of the assumptions are not satisfied, I need to be careful when interpreting the confidence intervals and p-values. Another limitation is that trails with different numbers of reviews may have different levels of precision, but my model treats all trails equally. If I continue this project, I would like to try a model that accounts for the rating scale, nonlinear effects of terrain, and possible dependence within parks. I would also check how the results change when considering sample sizes and review counts.</p>
+<h3 id="my-takeaway">Conclusion</h3>
+<p>From this analysis, I learned that waterfalls and scenic views may be important when choosing a hiking trail. If I were planning a hike, I would consider these features as well as the route type. However, the model explains only a small part of the variation in ratings, and people may enjoy different things. I would use the park rankings as a reference rather than assume that the highest-ranked park is always the best choice.</p>
+<p><em>Data source: all_trails.json, supplied for BYU STAT 230. Analysis performed with R, tidyverse, car, and emmeans.</em></p>
 
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
